@@ -1,0 +1,5 @@
+source,sender,subject,body
+Compliance,QA Team,Audit documentation gap,Several mandatory records are missing review notes before Friday's audit.
+Finance,Vendor,Invoice mismatch,The new vendor invoice exceeds the approved purchase order and requires validation.
+Customer Operations,Enterprise Client,Account access blocker,The customer cannot access their account before a scheduled executive presentation.
+People Operations,HR,New starter onboarding,Prepare system access and onboarding checklist for a new employee starting next week.
