@@ -1,45 +1,41 @@
 # AI Operations Command Center
 
-**Portfolio project for AI Operations / AI Automation / AI Implementation roles.**
+[![Live App](https://img.shields.io/badge/Live%20App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://ai-operations-command-center-gmgcqnpeadoeqpshe8cnyy.streamlit.app/)
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![Gemini](https://img.shields.io/badge/AI-Gemini-4285F4)
 
-A zero-cost, recruiter-demo-ready system that turns unstructured operational requests into prioritized, routed, trackable work with SLA visibility, human review, auditability, and management reporting.
+An AI-assisted operations workspace that converts unstructured business requests into prioritized, routed and trackable work.
 
-## Why this exists
-Operations teams receive work through email, support, finance, HR, compliance, and sales channels. Manual triage creates inconsistent priorities, lost deadlines, slow routing, and weak management visibility.
+## Problem
 
-This project demonstrates how an AI-enabled operations layer can standardize that workflow without removing human accountability.
+Operational requests often arrive through multiple channels with inconsistent urgency, unclear ownership and limited visibility. Manual triage can lead to missed deadlines and inconsistent decisions.
 
-## End-to-end workflow
+## Workflow
 
-`Request → AI classification → priority → owner → SLA due date → human review → work queue → KPI dashboard → management brief → audit trail`
+`Request → classification → priority → owner → due date → human review → work queue → dashboard → audit trail`
 
-## Features
-- Single-request AI intake
-- Bulk CSV intake
-- LLM classification with structured JSON output
-- Deterministic fallback engine when no API key is present
-- High / Medium / Low prioritization
-- Suggested business owner and recommended action
-- SLA-style due dates and overdue detection
-- Human-in-the-loop status approval
-- Search and operational filters
-- KPI dashboard and risk queue
-- Executive operations brief
-- CSV exports
-- Audit trail for system and human actions
-- Recruiter demo reset
+## Key capabilities
+
+- AI-assisted categorization, prioritization and routing
+- SLA-style due dates and overdue-risk tracking
+- Human-in-the-loop status review
+- Single-request and CSV bulk intake
+- KPI dashboard and management brief
+- Search, filters and operational exports
+- Complete activity/audit history
+- Deterministic rules fallback when the LLM is unavailable
 
 ## Stack
-- Python
-- Streamlit
-- SQLite
-- pandas
-- Google Gemini Developer API (optional)
-- GitHub
-- Streamlit Community Cloud
 
-## Zero-cost architecture
-The app works **without any API key** using Demo AI Mode. For real LLM classification, set a Gemini API key. The default model is `gemini-2.5-flash-lite`, selected for lightweight portfolio use and current free-tier availability.
+Python · Streamlit · Gemini API · SQLite · pandas
+
+## Design decisions
+
+**Human oversight.** AI proposes decisions; people retain control over operational status changes.
+
+**Graceful degradation.** A deterministic rules engine keeps core workflows available when the external AI service is unavailable.
+
+**Traceability.** Intake, automated decisions and human changes are recorded in an audit trail.
 
 ## Run locally
 
@@ -47,49 +43,22 @@ The app works **without any API key** using Demo AI Mode. For real LLM classific
 python -m venv .venv
 # Windows
 .venv\Scripts\activate
-# macOS / Linux
+# macOS/Linux
 source .venv/bin/activate
 
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Optional Gemini setup
+Optional Gemini configuration:
 
-```bash
+```text
 GEMINI_API_KEY=your_key_here
 GEMINI_MODEL=gemini-2.5-flash-lite
 ```
 
-Never commit API keys to GitHub.
+Never commit API keys to source control.
 
-## Recruiter demo flow
-1. Open **Executive Dashboard** and explain the operational problem.
-2. Show an overdue compliance item and a high-priority customer blocker.
-3. Open **AI Intake** and paste a new messy business request.
-4. Show the generated category, priority, action, owner, and due date.
-5. Open **Operations Queue**, filter High priority, and update an item after human review.
-6. Show **Management Brief** and **Audit Trail**.
+## Production roadmap
 
-A complete demo takes about 90 seconds.
-
-## Business value demonstrated
-- Faster and more consistent operational triage
-- Clear accountability and ownership
-- Risk/SLA visibility
-- Human governance over AI decisions
-- Reduced manual reporting effort
-- Traceable operational decisions
-- Identification of repeatable automation opportunities
-
-## Production extensions
-- n8n orchestration for Gmail / Slack / Teams / CRM inputs
-- PostgreSQL / Supabase
-- authentication and role-based access
-- retry queues and dead-letter handling
-- automated notifications
-- model evaluation dataset and accuracy monitoring
-- scheduled management summaries
-
-## Portfolio positioning
-This is not presented as a production system deployed at a real employer. It is a **self-directed portfolio implementation** designed to demonstrate AI operations, workflow automation, technical product thinking, and practical business-process design.
+A production version could add n8n-based channel ingestion, PostgreSQL/Supabase, authentication/RBAC, notification workflows, retry/dead-letter handling and model-quality monitoring.

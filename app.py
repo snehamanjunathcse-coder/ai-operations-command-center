@@ -28,11 +28,10 @@ st.caption("AI-assisted intake · intelligent prioritization · SLA tracking · 
 
 with st.sidebar:
     st.subheader("System status")
-    ai_engine = "Gemini API" if os.getenv("GEMINI_API_KEY") else "Demo AI Mode"
+    ai_engine = "Gemini API" if os.getenv("GEMINI_API_KEY") else "Rules fallback"
     st.write(f"**AI engine:** {ai_engine}")
     st.write("**Data store:** SQLite")
     st.write("**Human approval:** Enabled")
-    st.write("**Demo cost:** ₹0")
 
     st.divider()
     if st.button("⚡ Process unprocessed items", use_container_width=True):
@@ -43,9 +42,9 @@ with st.sidebar:
         st.success(f"Processed {len(ids)} item(s).")
         st.rerun()
 
-    if st.button("↻ Reset recruiter demo", use_container_width=True):
+    if st.button("↻ Reset sample data", use_container_width=True):
         seed_demo(force=True)
-        st.success("Demo restored.")
+        st.success("Sample data restored.")
         st.rerun()
 
 
@@ -227,7 +226,7 @@ with tabs[3]:
     )
 
     st.divider()
-    st.subheader("What this demonstrates")
+    st.subheader("System capabilities")
     st.write(
         "The command center converts unstructured requests into structured operational decisions, "
         "keeps a human in the approval loop, tracks SLA risk, and turns workflow data into management visibility."
@@ -235,7 +234,7 @@ with tabs[3]:
 
 with tabs[4]:
     audit = load_audit().head(250)
-    st.subheader("Immutable-style activity history")
+    st.subheader("Activity history & audit trail")
     st.caption("Every intake, AI decision, and human status change is recorded for traceability.")
     st.dataframe(audit, use_container_width=True, hide_index=True)
     st.download_button(
